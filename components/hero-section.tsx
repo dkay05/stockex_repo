@@ -1,16 +1,16 @@
-import Image from "next/image"
-
 export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background Image */}
-      <Image
-        src="/images/hero-astronaut.jpg"
-        alt="Astronaut trading on the moon"
-        fill
-        className="object-cover"
-        priority
-      />
+      {/* Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      >
+        <source src="/video/video1.mp4" type="video/mp4" />
+      </video>
       {/* Overlay for text readability */}
       <div className="absolute inset-0 bg-gradient-to-l from-black/70 via-black/40 to-transparent" />
       
