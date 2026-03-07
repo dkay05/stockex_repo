@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import { OpenAccountDialog } from "@/components/auth-dialogs"
 import { Check, Star, Zap, Target, TrendingUp } from "lucide-react"
 
 const accountTypes = [
@@ -117,12 +118,16 @@ export function AccountTypesGrid() {
 
               <p className="text-sm text-muted-foreground mb-6">{account.description}</p>
 
-              <Button 
-                className={`w-full ${account.highlighted ? "bg-primary hover:bg-primary/90 text-white" : ""}`}
-                variant={account.highlighted ? "default" : "outline"}
-              >
-                Open Account
-              </Button>
+              <OpenAccountDialog
+                trigger={
+                  <Button
+                    className={`w-full ${account.highlighted ? "bg-primary hover:bg-primary/90 text-white" : ""}`}
+                    variant={account.highlighted ? "default" : "outline"}
+                  >
+                    Open Account
+                  </Button>
+                }
+              />
             </div>
           ))}
         </div>

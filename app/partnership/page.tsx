@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
+import { BecomePartnerDialog, TalkToTeamDialog } from "@/components/auth-dialogs"
 import { 
   ArrowRight, 
   Users, 
@@ -80,13 +81,21 @@ export default function PartnershipPage() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-base font-semibold">
-                  Become a Partner
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-                <Button size="lg" variant="outline" className="border-white bg-transparent text-white hover:bg-white hover:text-foreground px-8 py-6 text-base font-semibold">
-                  Talk to Our Team
-                </Button>
+                <BecomePartnerDialog
+                  trigger={
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-base font-semibold">
+                      Become a Partner
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </Button>
+                  }
+                />
+                <TalkToTeamDialog
+                  trigger={
+                    <Button size="lg" variant="outline" className="border-white bg-transparent text-white hover:bg-white hover:text-foreground px-8 py-6 text-base font-semibold">
+                      Talk to Our Team
+                    </Button>
+                  }
+                />
               </div>
             </div>
           </div>
@@ -434,10 +443,14 @@ export default function PartnershipPage() {
             <p className="text-white/90 text-lg mb-10 max-w-2xl mx-auto">
               Partner with a regulated, multi-asset broker and scale your audience into recurring income.
             </p>
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90 px-10 py-6 text-base font-semibold">
-              Become a Partner Today
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <BecomePartnerDialog
+              trigger={
+                <Button size="lg" className="bg-white text-primary hover:bg-white/90 px-10 py-6 text-base font-semibold">
+                  Become a Partner Today
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              }
+            />
           </div>
         </section>
 

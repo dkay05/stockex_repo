@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import { OpenAccountDialog } from "@/components/auth-dialogs"
 import { ArrowRight } from "lucide-react"
 
 interface CTABarProps {
@@ -20,13 +21,17 @@ export function CTABar({ title, description, ctaText = "Open Account" }: CTABarP
               <p className="text-white/80">{description}</p>
             )}
           </div>
-          <Button
-            size="lg"
-            className="bg-white text-primary hover:bg-white/90 px-8 py-6 text-base font-semibold"
-          >
-            {ctaText}
-            <ArrowRight className="w-5 h-5 ml-2" />
-          </Button>
+          <OpenAccountDialog
+            trigger={
+              <Button
+                size="lg"
+                className="bg-white text-primary hover:bg-white/90 px-8 py-6 text-base font-semibold"
+              >
+                {ctaText}
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            }
+          />
         </div>
       </div>
     </section>

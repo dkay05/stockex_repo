@@ -2,6 +2,8 @@ import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
 import { MarketAccessSection } from "@/components/market-access-section"
 import { PricingTableSection } from "@/components/pricing-table-section"
+import { EconomicCalendarSection } from "@/components/economic-calendar-section"
+import { PipCalculatorSection } from "@/components/pip-calculator-section"
 import { StepsSection } from "@/components/steps-section"
 import { PlatformSection } from "@/components/platform-section"
 import { CapitalSection } from "@/components/capital-section"
@@ -20,6 +22,8 @@ export default function Home() {
       <HeroSection />
       <MarketAccessSection />
       <PricingTableSection />
+      <EconomicCalendarSection />
+      <PipCalculatorSection />
       <StepsSection />
       <PlatformSection />
       <CapitalSection />
