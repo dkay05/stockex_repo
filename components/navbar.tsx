@@ -102,6 +102,9 @@ export function Navbar() {
                 </div>
               )}
             </div>
+            <Link href="/prop-firm" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+              Prop Firm
+            </Link>
             <Link href="/partnership" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
               Partnership
             </Link>
@@ -172,6 +175,7 @@ export function Navbar() {
                   </Link>
                 ))}
               </div>
+              <Link href="/prop-firm" className="text-sm font-medium text-foreground py-2" onClick={() => setIsMobileMenuOpen(false)}>Prop Firm</Link>
               <Link href="/partnership" className="text-sm font-medium text-foreground py-2" onClick={() => setIsMobileMenuOpen(false)}>Partnership</Link>
               <Link href="/about" className="text-sm font-medium text-foreground py-2" onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
               <div className="flex flex-col gap-3 pt-4">

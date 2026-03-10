@@ -306,6 +306,100 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Awards Section */}
+      <section id="awards" className="py-20 lg:py-28 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-3">Recognition</p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">Industry Awards</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Recognized for excellence in trading services and innovation.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { year: "2023", award: "Best Forex Broker Mauritius", issuer: "Global Finance Awards" },
+              { year: "2022", award: "Most Transparent Broker", issuer: "Finance Magnates" },
+              { year: "2021", award: "Best Trading Platform", issuer: "World Finance Awards" },
+              { year: "2020", award: "Fastest Growing Broker", issuer: "European CEO Awards" },
+              { year: "2019", award: "Best Customer Service", issuer: "International Finance Awards" },
+              { year: "2018", award: "Most Reliable Broker", issuer: "Global Banking & Finance Review" },
+              { year: "2017", award: "Best New Broker", issuer: "UK Forex Awards" },
+              { year: "2016", award: "Innovation in Trading", issuer: "FinTech Awards" },
+            ].map((item, index) => (
+              <div key={index} className="bg-white border border-border rounded-2xl p-6 text-center hover:shadow-lg transition-all">
+                <div className="text-3xl font-bold text-primary mb-2">{item.year}</div>
+                <h3 className="text-lg font-semibold text-foreground mb-2">{item.award}</h3>
+                <p className="text-sm text-muted-foreground">{item.issuer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Regulation Section */}
+      <section id="regulation" className="py-20 lg:py-28 bg-muted/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-3">Compliance</p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">Regulatory Information</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Fully regulated and authorized to provide trading services globally.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12">
+            <div className="bg-white border border-border rounded-2xl p-8">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center">
+                  <Shield className="w-8 h-8 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-foreground mb-1">Mauritius FSC</h3>
+                  <p className="text-muted-foreground">Financial Services Commission</p>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div className="bg-muted/50 rounded-lg p-4">
+                  <p className="text-sm font-medium text-foreground mb-1">License Number</p>
+                  <p className="text-foreground font-mono">GB21026358</p>
+                </div>
+                <div className="bg-muted/50 rounded-lg p-4">
+                  <p className="text-sm font-medium text-foreground mb-1">Regulated Activities</p>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Dealing in securities as a principal</li>
+                    <li>• Underwriting as a principal</li>
+                    <li>• Advising on securities</li>
+                    <li>• Asset management</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white border border-border rounded-2xl p-8">
+              <h3 className="text-xl font-bold text-foreground mb-4">Client Fund Protection</h3>
+              <div className="space-y-4">
+                {[
+                  { title: "Segregated Accounts", desc: "Client funds are held in separate bank accounts from company funds." },
+                  { title: "Negative Balance Protection", desc: "Clients cannot lose more than their account balance." },
+                  { title: "Compensation Scheme", desc: "Participation in investor compensation schemes where applicable." },
+                  { title: "Regular Audits", desc: "Annual audits by independent firms ensure compliance." },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-3">
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
+                    <div>
+                      <p className="font-medium text-foreground">{item.title}</p>
+                      <p className="text-sm text-muted-foreground">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Final CTA Section */}
       <section className="relative py-20 lg:py-28 overflow-hidden">
         <Image

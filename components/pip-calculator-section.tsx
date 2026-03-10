@@ -40,7 +40,7 @@ export function PipCalculatorSection() {
   const [pips, setPips]               = useState("10")
   const [accountCcy, setAccountCcy]   = useState("USD")
   const [result, setResult]           = useState<{ pipValue: number; totalProfit: number } | null>(null)
-  const [lastUpdated, setLastUpdated] = useState(new Date())
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null)
 
   const lotSizeOptions = [
     { label: "Standard (1.00)", value: "1", multiplier: 1 },
@@ -67,9 +67,10 @@ export function PipCalculatorSection() {
     setLastUpdated(new Date())
   }
 
-  // Auto-calculate on any change
+  // Auto-calculate on any change and set initial timestamp on client
   useEffect(() => {
     calculate()
+    if (!lastUpdated) setLastUpdated(new Date())
   }, [instrument, lotSize, lots, pips, accountCcy])
 
   const reset = () => {
@@ -110,7 +111,7 @@ export function PipCalculatorSection() {
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-xs text-white/60">
-                  Updated {lastUpdated.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                  {lastUpdated ? `Updated ${lastUpdated.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}` : ""}
                 </span>
                 <button
                   onClick={reset}

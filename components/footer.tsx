@@ -5,35 +5,58 @@ import { Facebook, Twitter, Linkedin, Instagram, Youtube } from "lucide-react"
 const footerLinks = {
   accounts: {
     title: "Accounts",
-    links: ["Deposit & Withdrawal", "Account Types"],
+    links: [
+      { label: "Deposit & Withdrawal", href: "/accounts/deposits-withdrawals" },
+      { label: "Account Types", href: "/accounts/types" },
+    ],
   },
   markets: {
     title: "Markets",
-    links: ["Forex", "Commodities", "Metals", "Indices", "CFDs"],
+    links: [
+      { label: "Forex", href: "/markets/forex" },
+      { label: "Commodities", href: "/markets/commodities" },
+      { label: "Metals", href: "/markets/metals" },
+      { label: "Indices", href: "/markets/indices" },
+      { label: "CFDs", href: "/markets/cfds" },
+    ],
   },
   tools: {
     title: "Tools",
-    links: ["Trading Platform", "Economic Calendar", "Heatmap Analysis", "Calculators"],
+    links: [
+      { label: "Trading Platform", href: "/tools/trading-platform" },
+      { label: "Economic Calendar", href: "/tools/economic-calendar" },
+      { label: "Heatmap Analysis", href: "/tools/heatmap" },
+      { label: "Calculators", href: "/tools/calculators" },
+    ],
   },
   partnership: {
     title: "Partnership",
-    links: ["Affiliate Program"],
+    links: [
+      { label: "Affiliate Program", href: "/partnership" },
+    ],
   },
   company: {
     title: "Company",
-    links: ["About Us", "Awards", "Regulation", "Blog", "Legal Documents", "Contact Us"],
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Awards", href: "/about#awards" },
+      { label: "Regulation", href: "/about#regulation" },
+      { label: "Blog", href: "/blog" },
+      { label: "Legal Documents", href: "/legal" },
+      { label: "Contact Us", href: "/contact" },
+    ],
   },
 }
 
 const legalLinks = [
-  "Privacy Policy",
-  "Terms and Conditions",
-  "Risk Disclosure",
-  "Conflicts of Interest Disclosure",
-  "Deposit & Withdrawal Policy",
-  "Relationship Disclosure",
-  "Restricted Countries",
-  "Terms of Use",
+  { label: "Privacy Policy", href: "/legal/privacy-policy" },
+  { label: "Terms and Conditions", href: "/legal/terms-and-conditions" },
+  { label: "Risk Disclosure", href: "/legal/risk-disclosure" },
+  { label: "Conflicts of Interest Disclosure", href: "/legal/conflicts-of-interest" },
+  { label: "Deposit & Withdrawal Policy", href: "/legal/deposit-withdrawal-policy" },
+  { label: "Relationship Disclosure", href: "/legal/relationship-disclosure" },
+  { label: "Restricted Countries", href: "/legal/restricted-countries" },
+  { label: "Terms of Use", href: "/legal/terms-of-use" },
 ]
 
 export function Footer() {
@@ -77,8 +100,8 @@ export function Footer() {
               <ul className="space-y-2">
                 {section.links.map((link, index) => (
                   <li key={index}>
-                    <Link href="#" className="text-sm text-white/60 hover:text-primary transition-colors">
-                      {link}
+                    <Link href={link.href} className="text-sm text-white/60 hover:text-primary transition-colors">
+                      {link.label}
                     </Link>
                   </li>
                 ))}
@@ -108,8 +131,8 @@ export function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-wrap gap-4 justify-center mb-6">
             {legalLinks.map((link, index) => (
-              <Link key={index} href="#" className="text-xs text-white/40 hover:text-primary transition-colors">
-                {link}
+              <Link key={index} href={link.href} className="text-xs text-white/40 hover:text-primary transition-colors">
+                {link.label}
               </Link>
             ))}
           </div>
