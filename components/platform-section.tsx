@@ -36,7 +36,7 @@ export function PlatformSection() {
             </ul>
 
             {/* Stats */}
-            <div className="flex flex-wrap gap-6 mb-8">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 mb-8">
               <div className="flex items-center gap-2">
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
@@ -47,11 +47,11 @@ export function PlatformSection() {
               </div>
               <div className="flex items-center gap-2">
                 <Download className="w-5 h-5 text-primary" />
-                <span className="text-sm text-muted-foreground">650,000+ Professional Installations</span>
+                <span className="text-sm text-muted-foreground">650,000+ Installations</span>
               </div>
             </div>
 
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8">
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-6 sm:px-8 w-full sm:w-auto">
               <Download className="w-5 h-5 mr-2" />
               Download Now
             </Button>

@@ -65,13 +65,13 @@ export default function PropFirmPage() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <OpenAccountDialog
                   trigger={
-                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-base font-semibold">
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-6 sm:px-8 py-4 sm:py-6 text-base font-semibold w-full sm:w-auto">
                       Get Started
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
                   }
                 />
-                <Button size="lg" variant="outline" className="border-white bg-transparent text-white hover:bg-white hover:text-foreground px-8 py-6 text-base font-semibold">
+                <Button size="lg" variant="outline" className="border-white bg-transparent text-white hover:bg-white hover:text-foreground px-6 sm:px-8 py-4 sm:py-6 text-base font-semibold w-full sm:w-auto">
                   Learn More
                 </Button>
               </div>
@@ -96,7 +96,7 @@ export default function PropFirmPage() {
                 </p>
               </div>
               <div className="relative">
-                <div className="aspect-video rounded-2xl overflow-hidden shadow-2xl">
+                <div className="aspect-video sm:aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl">
                   <Image
                     src="/images/dashboad.png"
                     alt="Prop Firm Dashboard"
@@ -251,7 +251,7 @@ export default function PropFirmPage() {
                 </p>
               </div>
               <div className="relative">
-                <div className="aspect-square rounded-2xl overflow-hidden">
+                <div className="aspect-square sm:aspect-[16/9] rounded-2xl overflow-hidden">
                   <Image
                     src="/images/trading.png"
                     alt="Trading Platform"
