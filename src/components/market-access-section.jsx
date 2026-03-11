@@ -1,4 +1,5 @@
 ﻿import { TrendingUp, BarChart3, Coins, Banknote } from "lucide-react"
+import { StartTradingDialog } from "@/components/auth-dialogs"
 
 const markets = [
   {
@@ -45,16 +46,18 @@ export function MarketAccessSection() {
         {/* Market Cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {markets.map((market, index) => (
-            <div
+            <StartTradingDialog
               key={index}
-              className="group bg-white border border-border rounded-2xl p-6 hover:shadow-xl hover:border-primary/30 transition-all duration-300 hover:-translate-y-2"
-            >
-              <div className={`w-16 h-16 rounded-2xl ${market.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                <market.icon className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-bold text-deep-blue mb-3">{market.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{market.description}</p>
-            </div>
+              trigger={
+                <div className="group bg-white border border-border rounded-2xl p-6 hover:shadow-xl hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 cursor-pointer">
+                  <div className={`w-16 h-16 rounded-2xl ${market.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <market.icon className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-bold text-deep-blue mb-3">{market.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{market.description}</p>
+                </div>
+              }
+            />
           ))}
         </div>
       </div>

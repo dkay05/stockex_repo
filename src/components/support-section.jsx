@@ -1,4 +1,5 @@
 ﻿import { Headphones, HelpCircle, BookOpen, MessageCircle } from "lucide-react"
+import { TalkToTeamDialog } from "@/components/auth-dialogs"
 
 const supportFeatures = [
   {
@@ -41,16 +42,18 @@ export function SupportSection() {
         {/* Support Features */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {supportFeatures.map((feature, index) => (
-            <div
+            <TalkToTeamDialog
               key={index}
-              className="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 border border-border"
-            >
-              <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <feature.icon className="w-7 h-7 text-primary" />
-              </div>
-              <h3 className="text-lg font-bold text-deep-blue mb-2">{feature.title}</h3>
-              <p className="text-sm text-muted-foreground">{feature.description}</p>
-            </div>
+              trigger={
+                <div className="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 border border-border cursor-pointer">
+                  <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <feature.icon className="w-7 h-7 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-bold text-deep-blue mb-2">{feature.title}</h3>
+                  <p className="text-sm text-muted-foreground">{feature.description}</p>
+                </div>
+              }
+            />
           ))}
         </div>
       </div>

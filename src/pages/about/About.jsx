@@ -405,7 +405,7 @@ export default function AboutPage() {
               Open Account
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
-            <Button size="lg" variant="outline" className="border-white bg-transparent text-white hover:bg-white hover:text-foreground px-8 py-6 text-base font-semibold">
+            <Button size="lg" className="bg-white hover:bg-white/90 text-deep-blue px-8 py-6 text-base font-semibold">
               <Download className="w-5 h-5 mr-2" />
               Download Platform
             </Button>

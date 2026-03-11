@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Wallet, Activity, Shield, Monitor, TrendingUp, BarChart3 } from "lucide-react"
+import { DemoTradingDialog } from "@/components/auth-dialogs"
 
 const features = [
   { icon: Wallet, text: "₹1,00,000 virtual balance" },
@@ -35,9 +36,13 @@ export function DemoTradingSection() {
               ))}
             </div>
 
-            <Button size="lg" className="bg-yellow-accent hover:bg-yellow-500 text-deep-blue font-semibold px-8 py-6 text-lg">
-              Open Demo Account
-            </Button>
+            <DemoTradingDialog
+              trigger={
+                <Button size="lg" className="bg-yellow-accent hover:bg-yellow-500 text-deep-blue font-semibold px-8 py-6 text-lg">
+                  Open Demo Account
+                </Button>
+              }
+            />
           </div>
 
           {/* Right - Dashboard Preview */}

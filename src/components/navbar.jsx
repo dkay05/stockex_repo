@@ -11,7 +11,6 @@ const navLinks = [
   { href: "/accounts", label: "Accounts" },
   { href: "/demo-trading", label: "Demo Trading" },
   { href: "/broker-program", label: "Broker Program" },
-  { href: "/about", label: "About Us" },
 ]
 
 export function Navbar() {

@@ -86,7 +86,7 @@ export default function PartnershipPage() {
                 />
                 <TalkToTeamDialog
                   trigger={
-                    <Button size="lg" variant="outline" className="border-white bg-transparent text-white hover:bg-white hover:text-foreground px-8 py-6 text-base font-semibold">
+                    <Button size="lg" className="bg-white hover:bg-white/90 text-deep-blue px-8 py-6 text-base font-semibold">
                       Talk to Our Team
                     </Button>
                   }

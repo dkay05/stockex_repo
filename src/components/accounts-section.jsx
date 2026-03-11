@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { User, PlayCircle, Building2, TrendingUp, PieChart, Wrench, Wallet, Activity, BookOpen, Users, BarChart3, DollarSign } from "lucide-react"
+import { OpenAccountDialog, DemoTradingDialog, BrokerProgramDialog } from "@/components/auth-dialogs"
 
 const accounts = [
   {
@@ -14,6 +15,7 @@ const accounts = [
     buttonText: "Open User Account",
     buttonStyle: "bg-primary hover:bg-primary/90 text-white",
     cardStyle: "border-primary/20 hover:border-primary/50",
+    dialogType: "user",
   },
   {
     icon: PlayCircle,
@@ -28,6 +30,7 @@ const accounts = [
     buttonStyle: "bg-yellow-accent hover:bg-yellow-500 text-deep-blue",
     cardStyle: "border-yellow-accent/20 hover:border-yellow-accent/50 bg-yellow-50/30",
     featured: true,
+    dialogType: "demo",
   },
   {
     icon: Building2,
@@ -41,8 +44,26 @@ const accounts = [
     buttonText: "Become a Broker",
     buttonStyle: "bg-deep-blue hover:bg-deep-blue/90 text-white",
     cardStyle: "border-deep-blue/20 hover:border-deep-blue/50",
+    dialogType: "broker",
   },
 ]
+
+function AccountButton({ account }) {
+  const buttonElement = (
+    <Button className={`w-full py-6 font-semibold ${account.buttonStyle}`}>
+      {account.buttonText}
+    </Button>
+  )
+
+  if (account.dialogType === "user") {
+    return <OpenAccountDialog trigger={buttonElement} />
+  } else if (account.dialogType === "demo") {
+    return <DemoTradingDialog trigger={buttonElement} />
+  } else if (account.dialogType === "broker") {
+    return <BrokerProgramDialog trigger={buttonElement} />
+  }
+  return buttonElement
+}
 
 export function AccountsSection() {
   return (
@@ -93,9 +114,7 @@ export function AccountsSection() {
                 ))}
               </div>
 
-              <Button className={`w-full py-6 font-semibold ${account.buttonStyle}`}>
-                {account.buttonText}
-              </Button>
+              <AccountButton account={account} />
             </div>
           ))}
         </div>

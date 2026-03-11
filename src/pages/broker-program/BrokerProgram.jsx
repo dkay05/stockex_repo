@@ -76,7 +76,7 @@ export default function BrokerProgram() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-deep-blue via-royal-blue to-deep-blue">
+      <section className="pt-32 pb-20" style={{ background: 'linear-gradient(135deg, #0B3C6D 0%, #1A73E8 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 bg-yellow-accent/20 text-yellow-accent px-4 py-2 rounded-full text-sm font-medium mb-6">
             <Building2 className="w-4 h-4" />
@@ -92,7 +92,7 @@ export default function BrokerProgram() {
             <Button className="bg-yellow-accent hover:bg-yellow-500 text-deep-blue font-semibold px-8 py-6 text-lg">
               Apply Now
             </Button>
-            <Button variant="outline" className="border-white text-white hover:bg-white hover:text-deep-blue px-8 py-6 text-lg">
+            <Button className="bg-white hover:bg-white/90 text-deep-blue font-semibold px-8 py-6 text-lg">
               Schedule a Demo
             </Button>
           </div>

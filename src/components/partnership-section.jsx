@@ -1,6 +1,7 @@
 ﻿
 import { Button } from "@/components/ui/button"
 import { Percent, Users, Award, BarChart3, ArrowRight } from "lucide-react"
+import { BecomePartnerDialog } from "@/components/auth-dialogs"
 
 const benefits = [
   {
@@ -58,10 +59,14 @@ export function PartnershipSection() {
 
         {/* CTA */}
         <div className="text-center">
-          <Button size="lg" className="bg-yellow-accent hover:bg-yellow-500 text-deep-blue font-semibold px-8">
-            Become a Partner
-            <ArrowRight className="w-5 h-5 ml-2" />
-          </Button>
+          <BecomePartnerDialog
+            trigger={
+              <Button size="lg" className="bg-yellow-accent hover:bg-yellow-500 text-deep-blue font-semibold px-8">
+                Become a Partner
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            }
+          />
         </div>
       </div>
 

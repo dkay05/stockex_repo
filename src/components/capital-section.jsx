@@ -1,4 +1,5 @@
 ﻿import { Smartphone, Building2, Shield, CreditCard } from "lucide-react"
+import { DepositDialog } from "@/components/auth-dialogs"
 
 const features = [
   {
@@ -29,12 +30,17 @@ export function CapitalSection() {
             <div className="bg-gradient-to-br from-primary/10 to-yellow-accent/10 rounded-3xl p-4 sm:p-8 lg:p-12">
               <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 sm:gap-4">
                 {features.map((feature, index) => (
-                  <div key={index} className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow border border-border">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-3 sm:mb-4">
-                      <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-                    </div>
-                    <p className="text-xs sm:text-sm font-medium text-deep-blue">{feature.title}</p>
-                  </div>
+                  <DepositDialog
+                    key={index}
+                    trigger={
+                      <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow border border-border cursor-pointer">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-3 sm:mb-4">
+                          <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+                        </div>
+                        <p className="text-xs sm:text-sm font-medium text-deep-blue">{feature.title}</p>
+                      </div>
+                    }
+                  />
                 ))}
               </div>
             </div>

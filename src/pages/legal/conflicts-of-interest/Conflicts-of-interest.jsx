@@ -7,7 +7,7 @@ export default function ConflictsOfInterestPage() {
     <>
       <Navbar />
       <main>
-        <section className="pt-24 pb-12 bg-background">
+        <section className="pt-32 pb-12 bg-background">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">Conflicts of Interest Disclosure</h1>
             <p className="text-muted-foreground">Last updated: March 2026</p>

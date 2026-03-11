@@ -66,7 +66,7 @@ export default function PropFirmPage() {
                     </Button>
                   }
                 />
-                <Button size="lg" variant="outline" className="border-white bg-transparent text-white hover:bg-white hover:text-foreground px-6 sm:px-8 py-4 sm:py-6 text-base font-semibold w-full sm:w-auto">
+                <Button size="lg" className="bg-white hover:bg-white/90 text-deep-blue px-6 sm:px-8 py-4 sm:py-6 text-base font-semibold w-full sm:w-auto">
                   Learn More
                 </Button>
               </div>

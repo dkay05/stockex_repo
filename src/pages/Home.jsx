@@ -10,7 +10,6 @@ import { AccountsSection } from "@/components/accounts-section"
 import { PlatformSection } from "@/components/platform-section"
 import { CapitalSection } from "@/components/capital-section"
 import { PartnershipSection } from "@/components/partnership-section"
-import { SocialTradingSection } from "@/components/social-trading-section"
 import { StatisticsSection } from "@/components/statistics-section"
 import { SupportSection } from "@/components/support-section"
 import { Footer } from "@/components/footer"
@@ -30,7 +29,6 @@ export default function Home() {
       <PlatformSection />
       <CapitalSection />
       <PartnershipSection />
-      <SocialTradingSection />
       <StatisticsSection />
       <SupportSection />
       <Footer />

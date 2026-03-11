@@ -1,5 +1,6 @@
 ﻿import { Button } from "@/components/ui/button"
 import { Check, Monitor, Smartphone, Globe } from "lucide-react"
+import { OpenAccountDialog } from "@/components/auth-dialogs"
 
 const features = [
   "Advanced charts with technical indicators",
@@ -54,77 +55,24 @@ export function PlatformSection() {
               ))}
             </div>
 
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8">
-              Access Platform
-            </Button>
+            <OpenAccountDialog
+              trigger={
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8">
+                  Access Platform
+                </Button>
+              }
+            />
           </div>
 
           {/* Right Content - App Preview */}
           <div className="relative">
-            <div className="bg-white rounded-3xl shadow-2xl p-6 lg:p-8 border border-border">
-              {/* Desktop App Preview */}
-              <div className="bg-deep-blue rounded-xl overflow-hidden">
-                {/* Title Bar */}
-                <div className="bg-deep-blue px-4 py-3 flex items-center gap-2">
-                  <div className="flex gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-red-500" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                    <div className="w-3 h-3 rounded-full bg-green-500" />
-                  </div>
-                  <div className="flex-1 text-center text-sm text-white/60">STOCKEX Trading Platform</div>
-                </div>
-                
-                {/* App Content */}
-                <div className="bg-gray-900 p-4">
-                  <div className="grid grid-cols-3 gap-2 mb-4">
-                    <div className="col-span-2 bg-gray-800 rounded-lg p-3">
-                      {/* Chart Area */}
-                      <div className="h-32 relative">
-                        <svg className="w-full h-full" viewBox="0 0 200 80">
-                          <defs>
-                            <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                              <stop offset="0%" stopColor="#00C853" stopOpacity="0.3" />
-                              <stop offset="100%" stopColor="#00C853" stopOpacity="0" />
-                            </linearGradient>
-                          </defs>
-                          <path
-                            d="M0,60 L20,55 L40,58 L60,40 L80,42 L100,30 L120,35 L140,20 L160,25 L180,15 L200,20"
-                            fill="none"
-                            stroke="#00C853"
-                            strokeWidth="2"
-                          />
-                          <path
-                            d="M0,60 L20,55 L40,58 L60,40 L80,42 L100,30 L120,35 L140,20 L160,25 L180,15 L200,20 L200,80 L0,80 Z"
-                            fill="url(#chartGradient)"
-                          />
-                        </svg>
-                        <div className="absolute top-2 left-2 text-xs text-white/60">NIFTY 50</div>
-                        <div className="absolute top-2 right-2 text-xs text-green-400">+0.85%</div>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="bg-gray-800 rounded-lg p-2 text-xs text-white/80">
-                        <div className="text-white/50 mb-1">Balance</div>
-                        <div className="font-semibold">₹1,24,532</div>
-                      </div>
-                      <div className="bg-gray-800 rounded-lg p-2 text-xs text-white/80">
-                        <div className="text-white/50 mb-1">P&L</div>
-                        <div className="font-semibold text-green-400">+₹7,891</div>
-                      </div>
-                      <div className="bg-gray-800 rounded-lg p-2 text-xs text-white/80">
-                        <div className="text-white/50 mb-1">Margin</div>
-                        <div className="font-semibold">₹45,200</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Bottom Row */}
-                  <div className="flex gap-2">
-                    <button className="flex-1 bg-profit-green text-white text-xs font-semibold py-2 rounded">BUY</button>
-                    <button className="flex-1 bg-red-500 text-white text-xs font-semibold py-2 rounded">SELL</button>
-                  </div>
-                </div>
-              </div>
+            <div className="rounded-3xl shadow-2xl overflow-hidden">
+              <img 
+                src="/images/indices-1.jpg" 
+                alt="STOCKEX Trading Platform" 
+                className="w-full object-cover object-bottom"
+                style={{ marginTop: '-60px' }}
+              />
             </div>
 
             {/* Floating Badge */}

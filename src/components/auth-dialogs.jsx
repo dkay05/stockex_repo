@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Eye, EyeOff, Mail, Lock, User, Phone, Briefcase, Globe, MessageSquare, HeadphonesIcon } from "lucide-react"
+import { Eye, EyeOff, Mail, Lock, User, Phone, Briefcase, Globe, MessageSquare, HeadphonesIcon, PlayCircle, Building2, Wallet, TrendingUp } from "lucide-react"
 
 
 export function LoginDialog({ trigger }) {
@@ -443,6 +443,354 @@ const partnerTypes = [
   { value: "white-label", label: "White Label" },
   { value: "other", label: "Other" },
 ]
+
+export function DemoTradingDialog({ trigger }) {
+  const [isLoading, setIsLoading] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+  })
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setIsLoading(true)
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    setIsLoading(false)
+    setSubmitted(true)
+  }
+
+  return (
+    <Dialog onOpenChange={(open) => { if (!open) setSubmitted(false) }}>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent className="sm:max-w-[425px] p-0 overflow-hidden">
+        <div className="bg-gradient-to-br from-green-500/10 via-green-500/5 to-transparent p-6 pb-4">
+          <DialogHeader>
+            <div className="flex items-center gap-3 mb-1">
+              <div className="w-10 h-10 bg-green-500/10 rounded-xl flex items-center justify-center">
+                <PlayCircle className="w-5 h-5 text-green-600" />
+              </div>
+              <DialogTitle className="text-2xl font-bold text-foreground">Start Demo Trading</DialogTitle>
+            </div>
+            <DialogDescription className="text-muted-foreground">
+              Practice trading with ₹1,00,000 virtual balance. Risk-free learning!
+            </DialogDescription>
+          </DialogHeader>
+        </div>
+
+        {submitted ? (
+          <div className="p-8 flex flex-col items-center text-center gap-4">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+              <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 className="text-xl font-bold text-foreground">Demo Account Created!</h3>
+            <p className="text-muted-foreground text-sm max-w-xs">
+              Your demo account is ready. Check your email for login credentials and start practicing!
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="p-6 pt-4 space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="demo-name" className="text-sm font-medium text-foreground">Full Name</Label>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  id="demo-name"
+                  type="text"
+                  placeholder="Enter your full name"
+                  className="pl-10 h-11"
+                  value={formData.fullName}
+                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="demo-email" className="text-sm font-medium text-foreground">Email Address</Label>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  id="demo-email"
+                  type="email"
+                  placeholder="Enter your email"
+                  className="pl-10 h-11"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="demo-phone" className="text-sm font-medium text-foreground">Phone Number</Label>
+              <div className="relative">
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  id="demo-phone"
+                  type="tel"
+                  placeholder="Enter your phone number"
+                  className="pl-10 h-11"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  required
+                />
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              className="w-full h-11 bg-green-600 hover:bg-green-700 text-white font-semibold"
+              disabled={isLoading}
+            >
+              {isLoading ? "Creating Demo Account..." : "Start Demo Trading"}
+            </Button>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+
+export function BrokerProgramDialog({ trigger }) {
+  const [isLoading, setIsLoading] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    company: "",
+    experience: "",
+  })
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setIsLoading(true)
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    setIsLoading(false)
+    setSubmitted(true)
+  }
+
+  return (
+    <Dialog onOpenChange={(open) => { if (!open) setSubmitted(false) }}>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent className="sm:max-w-[425px] p-0 overflow-hidden max-h-[90vh] overflow-y-auto">
+        <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-6 pb-4">
+          <DialogHeader>
+            <div className="flex items-center gap-3 mb-1">
+              <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                <Building2 className="w-5 h-5 text-primary" />
+              </div>
+              <DialogTitle className="text-2xl font-bold text-foreground">Become a Broker</DialogTitle>
+            </div>
+            <DialogDescription className="text-muted-foreground">
+              Start your own brokerage business with our white-label solution.
+            </DialogDescription>
+          </DialogHeader>
+        </div>
+
+        {submitted ? (
+          <div className="p-8 flex flex-col items-center text-center gap-4">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+              <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 className="text-xl font-bold text-foreground">Application Submitted!</h3>
+            <p className="text-muted-foreground text-sm max-w-xs">
+              Our broker partnership team will review your application and contact you within 2 business days.
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="p-6 pt-4 space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="broker-name" className="text-sm font-medium text-foreground">Full Name</Label>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  id="broker-name"
+                  type="text"
+                  placeholder="Enter your full name"
+                  className="pl-10 h-11"
+                  value={formData.fullName}
+                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="broker-email" className="text-sm font-medium text-foreground">Email Address</Label>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  id="broker-email"
+                  type="email"
+                  placeholder="Enter your email"
+                  className="pl-10 h-11"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="broker-phone" className="text-sm font-medium text-foreground">Phone Number</Label>
+              <div className="relative">
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  id="broker-phone"
+                  type="tel"
+                  placeholder="Enter your phone number"
+                  className="pl-10 h-11"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="broker-company" className="text-sm font-medium text-foreground">Company Name</Label>
+              <div className="relative">
+                <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  id="broker-company"
+                  type="text"
+                  placeholder="Your company name"
+                  className="pl-10 h-11"
+                  value={formData.company}
+                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="broker-experience" className="text-sm font-medium text-foreground">Trading Experience</Label>
+              <select
+                id="broker-experience"
+                className="w-full h-11 rounded-md border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50"
+                value={formData.experience}
+                onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
+                required
+              >
+                <option value="" disabled>Select your experience</option>
+                <option value="1-2">1-2 years</option>
+                <option value="3-5">3-5 years</option>
+                <option value="5-10">5-10 years</option>
+                <option value="10+">10+ years</option>
+              </select>
+            </div>
+
+            <Button
+              type="submit"
+              className="w-full h-11 bg-primary hover:bg-primary/90 text-white font-semibold"
+              disabled={isLoading}
+            >
+              {isLoading ? "Submitting..." : "Apply for Broker Program"}
+            </Button>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+
+export function DepositDialog({ trigger }) {
+  const [submitted, setSubmitted] = useState(false)
+
+  return (
+    <Dialog onOpenChange={(open) => { if (!open) setSubmitted(false) }}>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent className="sm:max-w-[425px] p-0 overflow-hidden">
+        <div className="bg-gradient-to-br from-green-500/10 via-green-500/5 to-transparent p-6 pb-4">
+          <DialogHeader>
+            <div className="flex items-center gap-3 mb-1">
+              <div className="w-10 h-10 bg-green-500/10 rounded-xl flex items-center justify-center">
+                <Wallet className="w-5 h-5 text-green-600" />
+              </div>
+              <DialogTitle className="text-2xl font-bold text-foreground">Deposit Funds</DialogTitle>
+            </div>
+            <DialogDescription className="text-muted-foreground">
+              Add funds to your trading account securely.
+            </DialogDescription>
+          </DialogHeader>
+        </div>
+
+        <div className="p-6 space-y-4">
+          <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+            <h4 className="font-semibold text-blue-800 mb-2">Deposit Methods:</h4>
+            <ul className="text-sm text-blue-700 space-y-2">
+              <li className="flex items-center gap-2">• UPI - Instant deposit</li>
+              <li className="flex items-center gap-2">• Net Banking - All major banks</li>
+              <li className="flex items-center gap-2">• IMPS/NEFT - Bank transfer</li>
+            </ul>
+          </div>
+
+          <p className="text-sm text-muted-foreground text-center">
+            Please login to your account to make a deposit.
+          </p>
+
+          <Button className="w-full h-11 bg-green-600 hover:bg-green-700 text-white font-semibold">
+            Login to Deposit
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+
+export function StartTradingDialog({ trigger }) {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent className="sm:max-w-[425px] p-0 overflow-hidden">
+        <div className="bg-gradient-to-br from-yellow-500/10 via-yellow-500/5 to-transparent p-6 pb-4">
+          <DialogHeader>
+            <div className="flex items-center gap-3 mb-1">
+              <div className="w-10 h-10 bg-yellow-500/10 rounded-xl flex items-center justify-center">
+                <TrendingUp className="w-5 h-5 text-yellow-600" />
+              </div>
+              <DialogTitle className="text-2xl font-bold text-foreground">Start Trading</DialogTitle>
+            </div>
+            <DialogDescription className="text-muted-foreground">
+              Access India's financial markets with STOCKEX.
+            </DialogDescription>
+          </DialogHeader>
+        </div>
+
+        <div className="p-6 space-y-4">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-muted/50 rounded-xl p-4 text-center">
+              <div className="text-2xl font-bold text-foreground">50K+</div>
+              <div className="text-xs text-muted-foreground">Active Traders</div>
+            </div>
+            <div className="bg-muted/50 rounded-xl p-4 text-center">
+              <div className="text-2xl font-bold text-foreground">₹500Cr</div>
+              <div className="text-xs text-muted-foreground">Monthly Volume</div>
+            </div>
+          </div>
+
+          <p className="text-sm text-muted-foreground text-center">
+            Open a free account to start trading stocks, indices, commodities, and currencies.
+          </p>
+
+          <Button className="w-full h-11 bg-yellow-500 hover:bg-yellow-600 text-deep-blue font-semibold">
+            Open Free Account
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 
 export function BecomePartnerDialog({ trigger }) {
   const [isLoading, setIsLoading] = useState(false)

@@ -75,7 +75,7 @@ export default function DemoTrading() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-deep-blue via-royal-blue to-deep-blue relative overflow-hidden">
+      <section className="pt-32 pb-20 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0B3C6D 0%, #1A73E8 100%)' }}>
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -94,7 +94,7 @@ export default function DemoTrading() {
                 <Button className="bg-yellow-accent hover:bg-yellow-500 text-deep-blue font-semibold px-8 py-6 text-lg">
                   Open Demo Account
                 </Button>
-                <Button variant="outline" className="border-white text-white hover:bg-white hover:text-deep-blue px-8 py-6 text-lg">
+                <Button className="bg-white hover:bg-white/90 text-deep-blue font-semibold px-8 py-6 text-lg">
                   Watch Tutorial
                 </Button>
               </div>
