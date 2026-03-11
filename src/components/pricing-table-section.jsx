@@ -3,49 +3,49 @@ import { useState, useEffect } from "react"
 import { TrendingUp, TrendingDown } from "lucide-react"
 
 const instruments = [
-  { name: "EURUSD", bid: 1.15602, ask: 1.15606, change: -0.30, category: "Forex" },
-  { name: "US30", bid: 38421.50, ask: 38425.00, change: 0.45, category: "Indices" },
-  { name: "XAUUSD", bid: 2345.60, ask: 2345.90, change: 1.12, category: "Metals" },
-  { name: "BTCUSD", bid: 67542.00, ask: 67558.00, change: -0.85, category: "Crypto" },
-  { name: "GBPUSD", bid: 1.26450, ask: 1.26455, change: 0.22, category: "Forex" },
-  { name: "NASDAQ", bid: 17845.25, ask: 17848.00, change: 0.68, category: "Indices" },
+  { name: "RELIANCE", price: 2847.50, change: 2.35, category: "Stocks", market: "NSE" },
+  { name: "NIFTY 50", price: 22456.80, change: 0.85, category: "Indices", market: "NSE" },
+  { name: "BANK NIFTY", price: 47892.15, change: -0.42, category: "Indices", market: "NSE" },
+  { name: "GOLD", price: 71250.00, change: 1.12, category: "Commodities", market: "MCX" },
+  { name: "USDINR", price: 83.42, change: -0.15, category: "Currency", market: "NSE" },
+  { name: "TCS", price: 3892.40, change: 1.15, category: "Stocks", market: "NSE" },
+  { name: "INFOSYS", price: 1567.80, change: -0.45, category: "Stocks", market: "NSE" },
+  { name: "CRUDE OIL", price: 6542.00, change: 0.78, category: "Commodities", market: "MCX" },
 ]
 
 export function PricingTableSection() {
   const [activeTab, setActiveTab] = useState("All")
   const [prices, setPrices] = useState(instruments)
 
-  // Simulate live price updates
   useEffect(() => {
     const interval = setInterval(() => {
       setPrices(prev => prev.map(instrument => ({
         ...instrument,
-        bid: instrument.bid + (Math.random() - 0.5) * 0.001 * instrument.bid,
-        ask: instrument.ask + (Math.random() - 0.5) * 0.001 * instrument.ask,
-        change: instrument.change + (Math.random() - 0.5) * 0.1
+        price: instrument.price + (Math.random() - 0.5) * 0.002 * instrument.price,
+        change: instrument.change + (Math.random() - 0.5) * 0.05
       })))
     }, 2000)
 
     return () => clearInterval(interval)
   }, [])
 
-  const tabs = ["All", "Forex", "Indices", "Metals", "Crypto"]
+  const tabs = ["All", "Stocks", "Indices", "Commodities", "Currency"]
 
   const filteredPrices = activeTab === "All" 
     ? prices 
     : prices.filter(p => p.category === activeTab)
 
   return (
-    <section className="py-20 lg:py-28 bg-muted/30">
+    <section className="py-20 lg:py-28 bg-secondary/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Live Pricing</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">
-            Real-Time Institutional Pricing Transparency
+          <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Live Data</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-deep-blue mb-4 text-balance">
+            Real-Time Market Prices
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Trade with full price visibility and live market execution.
+            Track live prices across Indian markets with instant updates.
           </p>
         </div>
 
@@ -55,10 +55,10 @@ export function PricingTableSection() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
+              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
                 activeTab === tab
-                  ? "bg-primary text-white"
-                  : "bg-white text-muted-foreground hover:bg-muted"
+                  ? "bg-primary text-white shadow-lg shadow-primary/25"
+                  : "bg-white text-muted-foreground hover:bg-muted border border-border"
               }`}
             >
               {tab}
@@ -67,64 +67,59 @@ export function PricingTableSection() {
         </div>
 
         {/* Pricing Table */}
-        <div className="bg-white rounded-2xl shadow-sm border border-border overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-lg border border-border overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[500px]">
+            <table className="w-full min-w-[600px]">
               <thead>
-                <tr className="bg-muted/50">
-                  <th className="text-left py-3 px-3 sm:py-4 sm:px-6 text-xs sm:text-sm font-semibold text-muted-foreground">Instrument</th>
-                  <th className="text-right py-3 px-3 sm:py-4 sm:px-6 text-xs sm:text-sm font-semibold text-muted-foreground">Bid</th>
-                  <th className="text-right py-3 px-3 sm:py-4 sm:px-6 text-xs sm:text-sm font-semibold text-muted-foreground">Ask</th>
-                  <th className="text-right py-3 px-3 sm:py-4 sm:px-6 text-xs sm:text-sm font-semibold text-muted-foreground">Change</th>
+                <tr className="bg-deep-blue text-white">
+                  <th className="text-left py-4 px-6 text-sm font-semibold">Instrument</th>
+                  <th className="text-right py-4 px-6 text-sm font-semibold">Price</th>
+                  <th className="text-right py-4 px-6 text-sm font-semibold">Change</th>
+                  <th className="text-right py-4 px-6 text-sm font-semibold">Market</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {filteredPrices.map((instrument, index) => (
-                  <tr key={index} className="hover:bg-muted/30 transition-colors">
-                    <td className="py-3 px-3 sm:py-4 sm:px-6">
-                      <div className="flex items-center gap-2 sm:gap-3">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
-                          <span className="text-xs font-semibold text-foreground">
+                  <tr key={index} className="hover:bg-muted/50 transition-colors">
+                    <td className="py-4 px-6">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                          <span className="text-xs font-bold text-primary">
                             {instrument.name.substring(0, 2)}
                           </span>
                         </div>
                         <div>
-                          <div className="font-semibold text-foreground text-sm sm:text-base">{instrument.name}</div>
+                          <div className="font-semibold text-deep-blue">{instrument.name}</div>
                           <div className="text-xs text-muted-foreground">{instrument.category}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 px-3 sm:py-4 sm:px-6 text-right font-mono text-xs sm:text-sm text-foreground">
-                      {instrument.bid.toFixed(instrument.bid > 100 ? 2 : 5)}
+                    <td className="py-4 px-6 text-right font-mono font-semibold text-deep-blue">
+                      ₹{instrument.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
-                    <td className="py-3 px-3 sm:py-4 sm:px-6 text-right font-mono text-xs sm:text-sm text-foreground">
-                      {instrument.ask.toFixed(instrument.ask > 100 ? 2 : 5)}
-                    </td>
-                    <td className="py-3 px-3 sm:py-4 sm:px-6 text-right">
-                      <div className={`inline-flex items-center gap-1 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium ${
+                    <td className="py-4 px-6 text-right">
+                      <div className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium ${
                         instrument.change >= 0 
                           ? "bg-green-50 text-green-600" 
                           : "bg-red-50 text-red-600"
                       }`}>
                         {instrument.change >= 0 ? (
-                          <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <TrendingUp className="w-4 h-4" />
                         ) : (
-                          <TrendingDown className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <TrendingDown className="w-4 h-4" />
                         )}
                         {instrument.change >= 0 ? "+" : ""}{instrument.change.toFixed(2)}%
                       </div>
+                    </td>
+                    <td className="py-4 px-6 text-right">
+                      <span className="px-3 py-1 bg-muted rounded-full text-xs font-medium text-muted-foreground">
+                        {instrument.market}
+                      </span>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
-          
-          {/* Table Footer */}
-          <div className="bg-muted/30 px-6 py-4 border-t border-border">
-            <p className="text-sm text-muted-foreground text-center">
-              Ultra-fast execution. Zero dealing desk intervention. Transparent spreads.
-            </p>
           </div>
         </div>
       </div>

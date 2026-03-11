@@ -2,79 +2,58 @@
 import { Facebook, Twitter, Linkedin, Instagram, Youtube } from "lucide-react"
 
 const footerLinks = {
-  accounts: {
-    title: "Accounts",
+  company: {
+    title: "Company",
     links: [
-      { label: "Deposit & Withdrawal", href: "/accounts/deposits-withdrawals" },
-      { label: "Account Types", href: "/accounts/types" },
+      { label: "About Us", href: "/about" },
+      { label: "Careers", href: "/careers" },
+      { label: "Blog", href: "/blog" },
     ],
   },
   markets: {
     title: "Markets",
     links: [
-      { label: "Forex", href: "/markets/forex" },
-      { label: "Commodities", href: "/markets/commodities" },
-      { label: "Metals", href: "/markets/metals" },
+      { label: "Stocks", href: "/markets/stocks" },
       { label: "Indices", href: "/markets/indices" },
-      { label: "CFDs", href: "/markets/cfds" },
+      { label: "Commodities", href: "/markets/commodities" },
+      { label: "Currency", href: "/markets/currency" },
     ],
   },
-  tools: {
-    title: "Tools",
+  accounts: {
+    title: "Accounts",
     links: [
-      { label: "Trading Platform", href: "/tools/trading-platform" },
-      { label: "Economic Calendar", href: "/tools/economic-calendar" },
-      { label: "Heatmap Analysis", href: "/tools/heatmap" },
-      { label: "Calculators", href: "/tools/calculators" },
+      { label: "User Account", href: "/accounts/user" },
+      { label: "Demo Account", href: "/accounts/demo" },
+      { label: "Broker Program", href: "/broker-program" },
     ],
   },
-  partnership: {
-    title: "Partnership",
+  legal: {
+    title: "Legal",
     links: [
-      { label: "Affiliate Program", href: "/partnership" },
-    ],
-  },
-  company: {
-    title: "Company",
-    links: [
-      { label: "About Us", href: "/about" },
-      { label: "Awards", href: "/about#awards" },
-      { label: "Regulation", href: "/about#regulation" },
-      { label: "Blog", href: "/blog" },
-      { label: "Legal Documents", href: "/legal" },
-      { label: "Contact Us", href: "/contact" },
+      { label: "Privacy Policy", href: "/legal/privacy-policy" },
+      { label: "Terms & Conditions", href: "/legal/terms-and-conditions" },
+      { label: "Risk Disclosure", href: "/legal/risk-disclosure" },
     ],
   },
 }
 
-const legalLinks = [
-  { label: "Privacy Policy", href: "/legal/privacy-policy" },
-  { label: "Terms and Conditions", href: "/legal/terms-and-conditions" },
-  { label: "Risk Disclosure", href: "/legal/risk-disclosure" },
-  { label: "Conflicts of Interest Disclosure", href: "/legal/conflicts-of-interest" },
-  { label: "Deposit & Withdrawal Policy", href: "/legal/deposit-withdrawal-policy" },
-  { label: "Relationship Disclosure", href: "/legal/relationship-disclosure" },
-  { label: "Restricted Countries", href: "/legal/restricted-countries" },
-  { label: "Terms of Use", href: "/legal/terms-of-use" },
-]
-
 export function Footer() {
   return (
-    <footer className="bg-foreground text-white">
+    <footer className="bg-deep-blue text-white">
       {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
           {/* Logo Column */}
           <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
             <Link to="/" className="flex items-center mb-6">
-              <img src="/images/vxness-logo.png"
-                alt="VXNESS"
-                width={140}
-                height={36}
-                className="h-8 w-auto brightness-0 invert" />
+              <img 
+                src="/images/stockex_logo.png" 
+                alt="STOCKEX" 
+                className="h-10 w-auto"
+              />
             </Link>
             <p className="text-sm text-white/60 mb-6">
-              Multi-Asset Trading Platform
+              Trade India's Financial Markets
             </p>
             {/* Social Links */}
             <div className="flex gap-3">
@@ -82,7 +61,7 @@ export function Footer() {
                 <Link
                   key={index}
                   to="#"
-                  className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors"
+                  className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-yellow-accent hover:text-deep-blue transition-colors"
                 >
                   <Icon className="w-5 h-5" />
                 </Link>
@@ -97,7 +76,7 @@ export function Footer() {
               <ul className="space-y-2">
                 {section.links.map((link, index) => (
                   <li key={index}>
-                    <Link to={link.href} className="text-sm text-white/60 hover:text-primary transition-colors">
+                    <Link to={link.href} className="text-sm text-white/60 hover:text-yellow-accent transition-colors">
                       {link.label}
                     </Link>
                   </li>
@@ -112,29 +91,19 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="bg-white/5 rounded-xl p-6">
-            <h5 className="font-semibold text-sm mb-2 text-yellow-400">Risk Warning</h5>
+            <h5 className="font-semibold text-sm mb-2 text-yellow-accent">Risk Warning</h5>
             <p className="text-xs text-white/60 leading-relaxed">
-              CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. Between 80% of retail investor accounts lose money when trading CFDs with this provider. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.
-            </p>
-            <p className="text-xs text-white/60 leading-relaxed mt-4">
-              <strong>Disclaimer:</strong> The content on this website is for informational purposes only and does not constitute financial advice. Trading financial instruments involves significant risk. Seek independent financial advice before making investment decisions.
+              Trading in financial markets involves substantial risk of loss and is not suitable for all investors. The high degree of leverage can work against you as well as for you. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite. You should be aware of all the risks associated with trading and seek advice from an independent financial advisor if you have any doubts.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Legal Links */}
+      {/* Copyright */}
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-wrap gap-4 justify-center mb-6">
-            {legalLinks.map((link, index) => (
-              <Link key={index} to={link.href} className="text-xs text-white/40 hover:text-primary transition-colors">
-                {link.label}
-              </Link>
-            ))}
-          </div>
           <p className="text-xs text-white/40 text-center">
-            © {new Date().getFullYear()} VXNESS. All rights reserved.
+            © {new Date().getFullYear()} STOCKEX. All rights reserved.
           </p>
         </div>
       </div>

@@ -1,47 +1,55 @@
-﻿import { Headphones, HelpCircle, BookOpen, Globe } from "lucide-react"
+﻿import { Headphones, HelpCircle, BookOpen, MessageCircle } from "lucide-react"
 
 const supportFeatures = [
   {
     icon: Headphones,
-    title: "24/7 Client Assistance",
+    title: "Help Center",
+    description: "Browse our comprehensive help articles",
   },
   {
     icon: HelpCircle,
-    title: "Help Center Access",
+    title: "FAQs",
+    description: "Find answers to common questions",
   },
   {
     icon: BookOpen,
-    title: "Knowledge Base & FAQs",
+    title: "Trading Guides",
+    description: "Learn trading strategies and tips",
   },
   {
-    icon: Globe,
-    title: "Multilingual Support",
+    icon: MessageCircle,
+    title: "Live Support",
+    description: "Chat with our support team 24/7",
   },
 ]
 
 export function SupportSection() {
   return (
-    <section className="py-20 lg:py-28 bg-background">
+    <section className="py-20 lg:py-28 bg-secondary/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
           <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Support</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Dedicated Support Infrastructure
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-deep-blue mb-4">
+            24/7 Customer Support
           </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            We're here to help you succeed. Get support whenever you need it.
+          </p>
         </div>
 
         {/* Support Features */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {supportFeatures.map((feature, index) => (
             <div
               key={index}
-              className="bg-muted/50 rounded-2xl p-4 sm:p-6 text-center hover:bg-muted transition-colors"
+              className="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 border border-border"
             >
-              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3 sm:mb-4">
-                <feature.icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
+              <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <feature.icon className="w-7 h-7 text-primary" />
               </div>
-              <h3 className="text-sm sm:text-lg font-semibold text-foreground">{feature.title}</h3>
+              <h3 className="text-lg font-bold text-deep-blue mb-2">{feature.title}</h3>
+              <p className="text-sm text-muted-foreground">{feature.description}</p>
             </div>
           ))}
         </div>

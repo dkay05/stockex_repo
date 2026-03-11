@@ -1,125 +1,69 @@
 ﻿
 import { useState, useEffect } from "react"
-import { Link } from 'react-router-dom'
-import { Menu, X, ChevronDown } from "lucide-react"
+import { Link, useLocation } from 'react-router-dom'
+import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { LoginDialog, OpenAccountDialog } from "@/components/auth-dialogs"
 
-const marketLinks = [
-  { href: "/markets/forex", label: "Forex" },
-  { href: "/markets/cfds", label: "CFDs" },
-  { href: "/markets/indices", label: "Indices" },
-  { href: "/markets/commodities", label: "Commodities" },
-  { href: "/markets/metals", label: "Precious Metals" },
-]
-
-const accountLinks = [
-  { href: "/accounts/types", label: "Account Types" },
-  { href: "/accounts/deposits-withdrawals", label: "Deposits & Withdrawals" },
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/markets", label: "Markets" },
+  { href: "/accounts", label: "Accounts" },
+  { href: "/demo-trading", label: "Demo Trading" },
+  { href: "/broker-program", label: "Broker Program" },
+  { href: "/about", label: "About Us" },
 ]
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isMarketsOpen, setIsMarketsOpen] = useState(false)
-  const [isAccountsOpen, setIsAccountsOpen] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  const location = useLocation()
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+    <header className="fixed top-0 left-0 right-0 z-50 pt-4 px-4">
+      <div className="max-w-6xl mx-auto">
+        {/* Floating Pill Navbar */}
+        <nav className="bg-white rounded-full shadow-lg px-2 py-2 flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <img src="/images/vxness-logo.png"
-              alt="VXNESS"
-              width={140}
-              height={36}
-              className="h-7 sm:h-8 w-auto" />
+          <Link to="/" className="flex items-center pl-2">
+            <img 
+              src="/images/stockex_logo.png" 
+              alt="STOCKEX" 
+              className="h-8 w-auto"
+            />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {/* Markets Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsMarketsOpen(true)}
-              onMouseLeave={() => setIsMarketsOpen(false)}
-            >
-              <div className={`flex items-center gap-1 text-sm font-medium cursor-pointer transition-colors py-2 ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
-                Markets <ChevronDown className={`w-4 h-4 transition-transform ${isMarketsOpen ? "rotate-180" : ""}`} />
-              </div>
-              {isMarketsOpen && (
-                <div className="absolute top-full left-0 mt-1 w-48 bg-white rounded-xl shadow-lg border border-border py-2 animate-in fade-in slide-in-from-top-2 duration-200">
-                  {marketLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      to={link.href}
-                      className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted hover:text-primary transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-            {/* Accounts Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsAccountsOpen(true)}
-              onMouseLeave={() => setIsAccountsOpen(false)}
-            >
-              <div className={`flex items-center gap-1 text-sm font-medium cursor-pointer transition-colors py-2 ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
-                Accounts <ChevronDown className={`w-4 h-4 transition-transform ${isAccountsOpen ? "rotate-180" : ""}`} />
-              </div>
-              {isAccountsOpen && (
-                <div className="absolute top-full left-0 mt-1 w-56 bg-white rounded-xl shadow-lg border border-border py-2 animate-in fade-in slide-in-from-top-2 duration-200">
-                  {accountLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      to={link.href}
-                      className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted hover:text-primary transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-            <Link to="/prop-firm" className={`text-sm font-medium transition-colors ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
-              Prop Firm
-            </Link>
-            <Link to="/partnership" className={`text-sm font-medium transition-colors ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
-              Partnership
-            </Link>
-            <Link to="/about" className={`text-sm font-medium transition-colors ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
-              About Us
-            </Link>
-          </nav>
+          {/* Desktop Navigation Links */}
+          <div className="hidden lg:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.href
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                    isActive 
+                      ? "bg-yellow-accent text-deep-blue" 
+                      : "text-gray-700 hover:bg-gray-100"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
+          </div>
 
           {/* Desktop CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2 pr-2">
             <LoginDialog
               trigger={
-                <Button variant="ghost" className={`text-sm font-medium ${isScrolled ? "" : "text-white hover:text-white hover:bg-white/20"}`}>
+                <Button variant="ghost" className="text-sm font-medium text-gray-700 hover:text-deep-blue rounded-full">
                   Log In
                 </Button>
               }
             />
             <OpenAccountDialog
               trigger={
-                <Button className="bg-primary hover:bg-primary/90 text-white px-6">
+                <Button className="bg-yellow-accent hover:bg-yellow-500 text-deep-blue font-semibold px-5 rounded-full">
                   Open Account
                 </Button>
               }
@@ -128,60 +72,48 @@ export function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2"
+            className="lg:hidden p-2 mr-1"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (
-              <X className={`w-6 h-6 ${isScrolled ? "text-foreground" : "text-white"}`} />
+              <X className="w-6 h-6 text-gray-700" />
             ) : (
-              <Menu className={`w-6 h-6 ${isScrolled ? "text-foreground" : "text-white"}`} />
+              <Menu className="w-6 h-6 text-gray-700" />
             )}
           </button>
-        </div>
+        </nav>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className={`lg:hidden py-4 border-t ${isScrolled ? "border-border bg-white" : "border-white/20 bg-black/80 backdrop-blur-md"}`}>
-            <nav className="flex flex-col gap-2">
-              <div className="py-2">
-                <p className={`text-xs font-semibold uppercase tracking-wider mb-2 ${isScrolled ? "text-muted-foreground" : "text-white/60"}`}>Markets</p>
-                {marketLinks.map((link) => (
+          <div className="lg:hidden mt-2 bg-white rounded-2xl shadow-lg p-4">
+            <nav className="flex flex-col gap-1">
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.href
+                return (
                   <Link
                     key={link.href}
                     to={link.href}
-                    className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}
+                    className={`block text-sm font-medium py-3 px-4 rounded-xl transition-colors ${
+                      isActive 
+                        ? "bg-yellow-accent text-deep-blue" 
+                        : "text-gray-700 hover:bg-gray-100"
+                    }`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.label}
                   </Link>
-                ))}
-              </div>
-              <div className="py-2">
-                <p className={`text-xs font-semibold uppercase tracking-wider mb-2 ${isScrolled ? "text-muted-foreground" : "text-white/60"}`}>Accounts</p>
-                {accountLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    to={link.href}
-                    className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-              <Link to="/prop-firm" className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`} onClick={() => setIsMobileMenuOpen(false)}>Prop Firm</Link>
-              <Link to="/partnership" className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`} onClick={() => setIsMobileMenuOpen(false)}>Partnership</Link>
-              <Link to="/about" className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`} onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
-              <div className="flex flex-col gap-3 pt-4">
+                )
+              })}
+              <div className="flex flex-col gap-3 pt-4 mt-2 border-t border-gray-100">
                 <LoginDialog
                   trigger={
-                    <Button variant="outline" className={`w-full ${isScrolled ? "" : "border-white text-white hover:bg-white hover:text-foreground"}`}>Log In</Button>
+                    <Button variant="outline" className="w-full rounded-full">Log In</Button>
                   }
                 />
                 <OpenAccountDialog
                   trigger={
-                    <Button className="w-full bg-primary hover:bg-primary/90 text-white">Open Account</Button>
+                    <Button className="w-full bg-yellow-accent hover:bg-yellow-500 text-deep-blue font-semibold rounded-full">Open Account</Button>
                   }
                 />
               </div>
