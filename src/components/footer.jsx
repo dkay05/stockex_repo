@@ -66,7 +66,7 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
           {/* Logo Column */}
           <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
-            <Link href="/" className="flex items-center mb-6">
+            <Link to="/" className="flex items-center mb-6">
               <img src="/images/vxness-logo.png"
                 alt="VXNESS"
                 width={140}
@@ -81,7 +81,7 @@ export function Footer() {
               {[Facebook, Twitter, Linkedin, Instagram, Youtube].map((Icon, index) => (
                 <Link
                   key={index}
-                  href="#"
+                  to="#"
                   className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors"
                 >
                   <Icon className="w-5 h-5" />
@@ -97,7 +97,7 @@ export function Footer() {
               <ul className="space-y-2">
                 {section.links.map((link, index) => (
                   <li key={index}>
-                    <Link href={link.href} className="text-sm text-white/60 hover:text-primary transition-colors">
+                    <Link to={link.href} className="text-sm text-white/60 hover:text-primary transition-colors">
                       {link.label}
                     </Link>
                   </li>
@@ -128,7 +128,7 @@ export function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-wrap gap-4 justify-center mb-6">
             {legalLinks.map((link, index) => (
-              <Link key={index} href={link.href} className="text-xs text-white/40 hover:text-primary transition-colors">
+              <Link key={index} to={link.href} className="text-xs text-white/40 hover:text-primary transition-colors">
                 {link.label}
               </Link>
             ))}

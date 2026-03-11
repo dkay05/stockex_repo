@@ -26,14 +26,14 @@ export function CapitalSection() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left - Visual */}
           <div className="relative order-2 lg:order-1">
-            <div className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-3xl p-8 lg:p-12">
-              <div className="grid grid-cols-2 gap-4">
+            <div className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-3xl p-4 sm:p-8 lg:p-12">
+              <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 sm:gap-4">
                 {features.map((feature, index) => (
-                  <div key={index} className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
-                      <feature.icon className="w-6 h-6 text-primary" />
+                  <div key={index} className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-3 sm:mb-4">
+                      <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                     </div>
-                    <p className="text-sm font-medium text-foreground">{feature.title}</p>
+                    <p className="text-xs sm:text-sm font-medium text-foreground">{feature.title}</p>
                   </div>
                 ))}
               </div>

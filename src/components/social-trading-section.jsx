@@ -57,20 +57,20 @@ export function SocialTradingSection() {
               </div>
 
               {/* Stats Banner */}
-              <div className="mt-6 bg-primary text-white rounded-xl p-4 flex items-center justify-center gap-8">
+              <div className="mt-6 bg-primary text-white rounded-xl p-4 grid grid-cols-3 gap-2 sm:flex sm:items-center sm:justify-center sm:gap-8">
                 <div className="text-center">
-                  <div className="text-2xl font-bold">50K+</div>
-                  <div className="text-sm text-white/70">Active Traders</div>
+                  <div className="text-lg sm:text-2xl font-bold">50K+</div>
+                  <div className="text-xs sm:text-sm text-white/70">Active Traders</div>
                 </div>
-                <div className="w-px h-10 bg-white/20" />
+                <div className="hidden sm:block w-px h-10 bg-white/20" />
                 <div className="text-center">
-                  <div className="text-2xl font-bold">$2.5B+</div>
-                  <div className="text-sm text-white/70">Copied Volume</div>
+                  <div className="text-lg sm:text-2xl font-bold">$2.5B+</div>
+                  <div className="text-xs sm:text-sm text-white/70">Copied Volume</div>
                 </div>
-                <div className="w-px h-10 bg-white/20" />
+                <div className="hidden sm:block w-px h-10 bg-white/20" />
                 <div className="text-center">
-                  <div className="text-2xl font-bold">180+</div>
-                  <div className="text-sm text-white/70">Countries</div>
+                  <div className="text-lg sm:text-2xl font-bold">180+</div>
+                  <div className="text-xs sm:text-sm text-white/70">Countries</div>
                 </div>
               </div>
             </div>

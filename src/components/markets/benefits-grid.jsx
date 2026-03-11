@@ -1,5 +1,4 @@
-﻿import { LucideIcon } from "lucide-react"
-
+﻿
 
 
 export function BenefitsGrid({ title, description, benefits }) {

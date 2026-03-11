@@ -32,16 +32,16 @@ export function SupportSection() {
         </div>
 
         {/* Support Features */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {supportFeatures.map((feature, index) => (
             <div
               key={index}
-              className="bg-muted/50 rounded-2xl p-6 text-center hover:bg-muted transition-colors"
+              className="bg-muted/50 rounded-2xl p-4 sm:p-6 text-center hover:bg-muted transition-colors"
             >
-              <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <feature.icon className="w-7 h-7 text-primary" />
+              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                <feature.icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground">{feature.title}</h3>
+              <h3 className="text-sm sm:text-lg font-semibold text-foreground">{feature.title}</h3>
             </div>
           ))}
         </div>

@@ -46,18 +46,18 @@ export function AwardsSection() {
         </div>
 
         {/* Awards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {awards.map((award, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl p-6 flex items-center gap-4 border border-border hover:shadow-lg hover:border-primary/20 transition-all"
+              className="bg-white rounded-2xl p-4 sm:p-6 flex items-center gap-3 sm:gap-4 border border-border hover:shadow-lg hover:border-primary/20 transition-all"
             >
-              <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                <award.icon className="w-7 h-7 text-primary" />
+              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <award.icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
               </div>
               <div>
-                <div className="text-sm text-primary font-semibold mb-1">{award.year}</div>
-                <div className="text-foreground font-medium">{award.title}</div>
+                <div className="text-xs sm:text-sm text-primary font-semibold mb-1">{award.year}</div>
+                <div className="text-sm sm:text-base text-foreground font-medium">{award.title}</div>
               </div>
             </div>
           ))}

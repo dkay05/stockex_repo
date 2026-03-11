@@ -36,16 +36,16 @@ export function FeaturesSection() {
         </div>
 
         {/* Features Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow border border-border"
+              className="bg-white rounded-2xl p-4 sm:p-6 text-center hover:shadow-lg transition-shadow border border-border"
             >
-              <div className={`w-16 h-16 ${feature.color} rounded-2xl flex items-center justify-center mx-auto mb-4`}>
-                <feature.icon className="w-8 h-8" />
+              <div className={`w-12 h-12 sm:w-16 sm:h-16 ${feature.color} rounded-xl sm:rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4`}>
+                <feature.icon className="w-6 h-6 sm:w-8 sm:h-8" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground">{feature.title}</h3>
+              <h3 className="text-sm sm:text-lg font-semibold text-foreground">{feature.title}</h3>
             </div>
           ))}
         </div>

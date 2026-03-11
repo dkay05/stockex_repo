@@ -35,18 +35,18 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-white"
+        isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
+          <Link to="/" className="flex items-center">
             <img src="/images/vxness-logo.png"
               alt="VXNESS"
               width={140}
               height={36}
-              className="h-8 w-auto" />
+              className="h-7 sm:h-8 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -57,7 +57,7 @@ export function Navbar() {
               onMouseEnter={() => setIsMarketsOpen(true)}
               onMouseLeave={() => setIsMarketsOpen(false)}
             >
-              <div className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary cursor-pointer transition-colors py-2">
+              <div className={`flex items-center gap-1 text-sm font-medium cursor-pointer transition-colors py-2 ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
                 Markets <ChevronDown className={`w-4 h-4 transition-transform ${isMarketsOpen ? "rotate-180" : ""}`} />
               </div>
               {isMarketsOpen && (
@@ -65,7 +65,7 @@ export function Navbar() {
                   {marketLinks.map((link) => (
                     <Link
                       key={link.href}
-                      href={link.href}
+                      to={link.href}
                       className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted hover:text-primary transition-colors"
                     >
                       {link.label}
@@ -80,7 +80,7 @@ export function Navbar() {
               onMouseEnter={() => setIsAccountsOpen(true)}
               onMouseLeave={() => setIsAccountsOpen(false)}
             >
-              <div className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary cursor-pointer transition-colors py-2">
+              <div className={`flex items-center gap-1 text-sm font-medium cursor-pointer transition-colors py-2 ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
                 Accounts <ChevronDown className={`w-4 h-4 transition-transform ${isAccountsOpen ? "rotate-180" : ""}`} />
               </div>
               {isAccountsOpen && (
@@ -88,7 +88,7 @@ export function Navbar() {
                   {accountLinks.map((link) => (
                     <Link
                       key={link.href}
-                      href={link.href}
+                      to={link.href}
                       className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted hover:text-primary transition-colors"
                     >
                       {link.label}
@@ -97,13 +97,13 @@ export function Navbar() {
                 </div>
               )}
             </div>
-            <Link href="/prop-firm" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+            <Link to="/prop-firm" className={`text-sm font-medium transition-colors ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
               Prop Firm
             </Link>
-            <Link href="/partnership" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+            <Link to="/partnership" className={`text-sm font-medium transition-colors ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
               Partnership
             </Link>
-            <Link href="/about" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+            <Link to="/about" className={`text-sm font-medium transition-colors ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-primary"}`}>
               About Us
             </Link>
           </nav>
@@ -112,7 +112,7 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <LoginDialog
               trigger={
-                <Button variant="ghost" className="text-sm font-medium">
+                <Button variant="ghost" className={`text-sm font-medium ${isScrolled ? "" : "text-white hover:text-white hover:bg-white/20"}`}>
                   Log In
                 </Button>
               }
@@ -133,24 +133,24 @@ export function Navbar() {
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (
-              <X className="w-6 h-6 text-foreground" />
+              <X className={`w-6 h-6 ${isScrolled ? "text-foreground" : "text-white"}`} />
             ) : (
-              <Menu className="w-6 h-6 text-foreground" />
+              <Menu className={`w-6 h-6 ${isScrolled ? "text-foreground" : "text-white"}`} />
             )}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-border">
+          <div className={`lg:hidden py-4 border-t ${isScrolled ? "border-border bg-white" : "border-white/20 bg-black/80 backdrop-blur-md"}`}>
             <nav className="flex flex-col gap-2">
               <div className="py-2">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Markets</p>
+                <p className={`text-xs font-semibold uppercase tracking-wider mb-2 ${isScrolled ? "text-muted-foreground" : "text-white/60"}`}>Markets</p>
                 {marketLinks.map((link) => (
                   <Link
                     key={link.href}
-                    href={link.href}
-                    className="block text-sm font-medium text-foreground py-2 pl-3 hover:text-primary transition-colors"
+                    to={link.href}
+                    className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.label}
@@ -158,25 +158,25 @@ export function Navbar() {
                 ))}
               </div>
               <div className="py-2">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Accounts</p>
+                <p className={`text-xs font-semibold uppercase tracking-wider mb-2 ${isScrolled ? "text-muted-foreground" : "text-white/60"}`}>Accounts</p>
                 {accountLinks.map((link) => (
                   <Link
                     key={link.href}
-                    href={link.href}
-                    className="block text-sm font-medium text-foreground py-2 pl-3 hover:text-primary transition-colors"
+                    to={link.href}
+                    className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.label}
                   </Link>
                 ))}
               </div>
-              <Link href="/prop-firm" className="block text-sm font-medium text-foreground py-2 pl-3 hover:text-primary transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Prop Firm</Link>
-              <Link href="/partnership" className="block text-sm font-medium text-foreground py-2 pl-3 hover:text-primary transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Partnership</Link>
-              <Link href="/about" className="block text-sm font-medium text-foreground py-2 pl-3 hover:text-primary transition-colors" onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
+              <Link to="/prop-firm" className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`} onClick={() => setIsMobileMenuOpen(false)}>Prop Firm</Link>
+              <Link to="/partnership" className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`} onClick={() => setIsMobileMenuOpen(false)}>Partnership</Link>
+              <Link to="/about" className={`block text-sm font-medium py-2 pl-3 hover:text-primary transition-colors ${isScrolled ? "text-foreground" : "text-white"}`} onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
               <div className="flex flex-col gap-3 pt-4">
                 <LoginDialog
                   trigger={
-                    <Button variant="outline" className="w-full">Log In</Button>
+                    <Button variant="outline" className={`w-full ${isScrolled ? "" : "border-white text-white hover:bg-white hover:text-foreground"}`}>Log In</Button>
                   }
                 />
                 <OpenAccountDialog

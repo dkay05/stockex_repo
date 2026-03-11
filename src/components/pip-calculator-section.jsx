@@ -214,17 +214,17 @@ export function PipCalculatorSection() {
 
               {/* Results */}
               {result && (
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-primary/20 border border-primary/40 rounded-xl p-4">
+                <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="bg-primary/20 border border-primary/40 rounded-xl p-3 sm:p-4">
                     <p className="text-xs text-white/60 mb-1 font-medium uppercase tracking-wide">Pip Value</p>
-                    <p className="text-2xl font-bold text-primary">
+                    <p className="text-lg sm:text-2xl font-bold text-primary break-all">
                       {accountCcy} {fmt(result.pipValue)}
                     </p>
                     <p className="text-xs text-white/60 mt-1">per pip</p>
                   </div>
-                  <div className="bg-green-500/20 border border-green-500/40 rounded-xl p-4">
+                  <div className="bg-green-500/20 border border-green-500/40 rounded-xl p-3 sm:p-4">
                     <p className="text-xs text-white/60 mb-1 font-medium uppercase tracking-wide">Total P&L</p>
-                    <p className="text-2xl font-bold text-green-400">
+                    <p className="text-lg sm:text-2xl font-bold text-green-400 break-all">
                       {accountCcy} {fmt(result.totalProfit)}
                     </p>
                     <p className="text-xs text-white/60 mt-1">for {pips} pips</p>

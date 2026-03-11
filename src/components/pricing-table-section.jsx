@@ -69,47 +69,47 @@ export function PricingTableSection() {
         {/* Pricing Table */}
         <div className="bg-white rounded-2xl shadow-sm border border-border overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="w-full min-w-[500px]">
               <thead>
                 <tr className="bg-muted/50">
-                  <th className="text-left py-4 px-6 text-sm font-semibold text-muted-foreground">Instrument</th>
-                  <th className="text-right py-4 px-6 text-sm font-semibold text-muted-foreground">Bid</th>
-                  <th className="text-right py-4 px-6 text-sm font-semibold text-muted-foreground">Ask</th>
-                  <th className="text-right py-4 px-6 text-sm font-semibold text-muted-foreground">Change</th>
+                  <th className="text-left py-3 px-3 sm:py-4 sm:px-6 text-xs sm:text-sm font-semibold text-muted-foreground">Instrument</th>
+                  <th className="text-right py-3 px-3 sm:py-4 sm:px-6 text-xs sm:text-sm font-semibold text-muted-foreground">Bid</th>
+                  <th className="text-right py-3 px-3 sm:py-4 sm:px-6 text-xs sm:text-sm font-semibold text-muted-foreground">Ask</th>
+                  <th className="text-right py-3 px-3 sm:py-4 sm:px-6 text-xs sm:text-sm font-semibold text-muted-foreground">Change</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {filteredPrices.map((instrument, index) => (
                   <tr key={index} className="hover:bg-muted/30 transition-colors">
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center">
+                    <td className="py-3 px-3 sm:py-4 sm:px-6">
+                      <div className="flex items-center gap-2 sm:gap-3">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
                           <span className="text-xs font-semibold text-foreground">
                             {instrument.name.substring(0, 2)}
                           </span>
                         </div>
                         <div>
-                          <div className="font-semibold text-foreground">{instrument.name}</div>
+                          <div className="font-semibold text-foreground text-sm sm:text-base">{instrument.name}</div>
                           <div className="text-xs text-muted-foreground">{instrument.category}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-4 px-6 text-right font-mono text-sm text-foreground">
+                    <td className="py-3 px-3 sm:py-4 sm:px-6 text-right font-mono text-xs sm:text-sm text-foreground">
                       {instrument.bid.toFixed(instrument.bid > 100 ? 2 : 5)}
                     </td>
-                    <td className="py-4 px-6 text-right font-mono text-sm text-foreground">
+                    <td className="py-3 px-3 sm:py-4 sm:px-6 text-right font-mono text-xs sm:text-sm text-foreground">
                       {instrument.ask.toFixed(instrument.ask > 100 ? 2 : 5)}
                     </td>
-                    <td className="py-4 px-6 text-right">
-                      <div className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${
+                    <td className="py-3 px-3 sm:py-4 sm:px-6 text-right">
+                      <div className={`inline-flex items-center gap-1 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium ${
                         instrument.change >= 0 
                           ? "bg-green-50 text-green-600" 
                           : "bg-red-50 text-red-600"
                       }`}>
                         {instrument.change >= 0 ? (
-                          <TrendingUp className="w-4 h-4" />
+                          <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4" />
                         ) : (
-                          <TrendingDown className="w-4 h-4" />
+                          <TrendingDown className="w-3 h-3 sm:w-4 sm:h-4" />
                         )}
                         {instrument.change >= 0 ? "+" : ""}{instrument.change.toFixed(2)}%
                       </div>
